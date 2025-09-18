@@ -1,0 +1,23 @@
+{
+    "format_version": 2,
+    "header": {
+        "name": "Java-like PVP",
+        "description": "Modifies combat mechanics to be more like Java Edition",
+        "uuid": "3fb6f447-5881-4632-8834-765fcfc8e21d",
+        "version": [1, 0, 0],
+        "min_engine_version": [1, 19, 0]
+    },
+    "modules": [
+        {
+            "type": "data",
+            "uuid": "7e3f5993-5c43-4f52-9de8-8d8f7bf78552",
+            "version": [1, 0, 0]
+        }
+    ],
+    "dependencies": [
+        {
+            "uuid": "4e9c8972-7771-4898-8088-51b0124afc59",
+            "version": [1, 0, 0]
+        }
+    ]
+}

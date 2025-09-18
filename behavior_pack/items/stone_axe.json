@@ -1,0 +1,90 @@
+{
+    "format_version": "1.16.100",
+    "minecraft:item": {
+        "description": {
+            "identifier": "minecraft:stone_axe",
+            "category": "equipment"
+        },
+        "components": {
+            "minecraft:damage": 9,
+            "minecraft:enchantable": {
+                "slot": "axe",
+                "value": 5
+            },
+            "minecraft:weapon": {
+                "on_hurt_entity": {
+                    "event": "java_hit"
+                }
+            },
+            "minecraft:cooldown": {
+                "duration": 1.0,
+                "category": "attack"
+            },
+            "minecraft:charged_item": {
+                "charge_time": 1.4,
+                "max_charge_time": 1.4,
+                "minimum_damage": 1,
+                "use_duration": 0.0
+            }
+        },
+        "events": {
+            "java_hit": {
+                "sequence": [
+                    {
+                        "damage": {
+                            "type": "entity_attack",
+                            "amount": "math.floor(query.charged_item_charge_level * 9 * (query.is_jumping ? 1.5 : 1.0))",
+                            "enchanted": true
+                        }
+                    },
+                    {
+                        "condition": "query.is_jumping",
+                        "particle_effects": [
+                            {
+                                "effect": "minecraft:critical_hit_emitter",
+                                "locator": "hit_box"
+                            }
+                        ],
+                        "sound_effects": [
+                            {
+                                "sound": "game.player.attack.crit"
+                            }
+                        ]
+                    },
+                    {
+                        "particle_effects": [
+                            {
+                                "effect": "minecraft:shield_break_particle",
+                                "locator": "hit_box"
+                            },
+                            {
+                                "effect": "minecraft:breaking_item_icon",
+                                "locator": "hit_box"
+                            },
+                            {
+                                "effect": "minecraft:explosion_particle",
+                                "locator": "hit_box"
+                            }
+                        ],
+                        "sound_effects": [
+                            {
+                                "sound": "random.break"
+                            },
+                            {
+                                "sound": "dig.stone"
+                            }
+                        ]
+                    },
+                    {
+                        "run_command": {
+                            "command": [
+                                "particle minecraft:stone_break_particle ~ ~ ~"
+                            ],
+                            "target": "other"
+                        }
+                    }
+                ]
+            }
+        }
+    }
+}

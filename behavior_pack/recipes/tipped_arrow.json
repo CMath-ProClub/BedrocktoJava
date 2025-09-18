@@ -1,0 +1,26 @@
+{
+    "format_version": "1.17.0",
+    "minecraft:recipe_shaped": {
+        "description": {
+            "identifier": "minecraft:tipped_arrow_lingering"
+        },
+        "tags": ["crafting_table"],
+        "pattern": [
+            "AAA",
+            "APA",
+            "AAA"
+        ],
+        "key": {
+            "A": {
+                "item": "minecraft:arrow"
+            },
+            "P": {
+                "item": "minecraft:lingering_potion"
+            }
+        },
+        "result": {
+            "item": "minecraft:tipped_arrow",
+            "count": 8
+        }
+    }
+}
