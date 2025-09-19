@@ -27,3 +27,21 @@ This behavior pack modifies Minecraft Bedrock Edition's combat mechanics to more
 - This pack is best used with both players having it installed
 - Some mechanics might still feel slightly different due to platform limitations
 - Compatible with Minecraft Bedrock 1.19.0 and newer
+
+## Discoverability (custom items)
+
+This pack adds two custom items you may want to find quickly during testing:
+
+- The Destroyer
+   - Identifier: `bedrockjava:destroyer`
+   - Creative category: Sword group (appears with swords in Creative)
+   - Give command: `/give @s bedrockjava:destroyer 1`
+
+- Social Distancer
+   - Identifier: `bedrockjava:social_distancer`
+   - Creative category: Stick group (appears with sticks in Creative)
+   - Give command: `/give @s bedrockjava:social_distancer 1`
+
+Tips:
+- If you don't see the items in Creative, use the `/give` commands above (you must be an operator in the world).
+- Some item events use commands or particles that require command permissions in the world to run fully.
